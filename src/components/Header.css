@@ -1,0 +1,95 @@
+.logo-link {
+  display: inline-block;
+}
+
+.logo-img {
+  height: 70px;
+  border-radius: 0%;
+  width: 70px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  padding-left: 25px;
+}
+
+header {
+  background: linear-gradient(90deg, #000000 0%, #00182f 100%);
+  color: #9FA4A8;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  margin: 0;
+  font-size: 32px;
+  font-weight: bold;
+  flex: 1;
+}
+
+nav {
+  display: flex;
+}
+
+nav a {
+  color: #9FA4A8;
+  margin: 0 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffcc00;
+}
+
+#cart-icon {
+  color: #9FA4A8;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+#cart-icon:hover {
+  color: #ffcc00;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+  }
+  header h1 {
+    font-size: 24px;
+    padding-right: 0;
+  }
+  nav {
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    margin: 5px 10px;
+  }
+}
+
+/* ... existing styles ... */
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: #ffcc00;
+  cursor: pointer;
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+.logout-btn:hover {
+  color: #e6b800;
+}

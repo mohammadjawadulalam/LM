@@ -1,0 +1,64 @@
+/* Inherits from .container and .section in Products.css */
+
+/* About.css */
+.section {
+  width: 100%;
+  padding: 60px 20px;
+  background-color: #021223; /* Dark background for a sleek look */
+  color: #ffffff; /* White text for contrast */
+  text-align: center;
+  font-family: 'Arial', sans-serif; /* Or your app's font */
+  animation: fadeIn 1s ease-in-out; /* Subtle entrance animation */
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  background: linear-gradient(45deg, #0A5CB1, #ffffff); /* Blue-to-white gradient for "LUMOTIX BD" branding */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.section p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+  color: #3c517e; /* Slightly muted white for readability */
+  padding: 0 10px;
+}
+
+/* Hover effect on the section for interactivity */
+.section:hover {
+  background-color: #000000; /* Slightly lighter on hover */
+  transition: background-color 0.3s ease;
+}
+
+/* Keyframe for fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  .section h2 {
+    font-size: 2rem;
+  }
+  .section p {
+    font-size: 1rem;
+  }
+  .section {
+    padding: 40px 15px;
+  }
+}
