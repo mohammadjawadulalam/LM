@@ -77,9 +77,13 @@ import Contact from './pages/Contact';
 import OrderSuccess from './pages/cart/components/OrderSuccess'; // Add if missing
 import './App.css';
 
+// const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+//   const { user } = useAuth();
+//   console.log('ProtectedRoute - User:', user); // Debug log
+//   return user ? <>{children}</> : <Navigate to="/login" />;
+// };
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user } = useAuth();
-  console.log('ProtectedRoute - User:', user); // Debug log
   return user ? <>{children}</> : <Navigate to="/login" />;
 };
 
