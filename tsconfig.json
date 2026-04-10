@@ -1,15 +1,32 @@
+// {
+//   "compilerOptions": {
+//     "target": "ESNext",
+//     "jsx": "react-jsx",
+//     "moduleResolution": "node",
+//     "esModuleInterop": true,
+//     "lib": ["DOM", "DOM.Iterable", "ESNext"],
+//     "skipLibCheck": true,
+//     "baseUrl": ".",
+//     "paths": {
+//       "*": ["src/*", "*"]
+//     }
+//   },
+//   "include": ["src"]
+// }
+
 {
   "compilerOptions": {
     "target": "ESNext",
     "jsx": "react-jsx",
-    "moduleResolution": "node",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "skipLibCheck": true,
-    "baseUrl": ".",
-    "paths": {
-      "*": ["src/*", "*"]
-    }
+    "strict": false,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true
   },
   "include": ["src"]
 }

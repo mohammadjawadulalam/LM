@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import Products from './pages/Products';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
+import Pay from './pages/Pay';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Testimonials from './pages/Testimonials';
@@ -16,14 +17,10 @@ import Gallery from './pages/Gallery';
 import WatchNow from './pages/WatchNow';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import OrderSuccess from './pages/cart/components/OrderSuccess'; // Add if missing
+import AdminOrders from './pages/AdminOrders';
+import OrderSuccess from './pages/cart/components/OrderSuccess';
 import './App.css';
 
-// const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-//   const { user } = useAuth();
-//   console.log('ProtectedRoute - User:', user); // Debug log
-//   return user ? <>{children}</> : <Navigate to="/login" />;
-// };
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user } = useAuth();
   return user ? <>{children}</> : <Navigate to="/login" />;
@@ -41,6 +38,7 @@ const App: React.FC = () => {
               <Route path="/products" element={<Products />} />
               <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
               <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+              <Route path="/pay" element={<ProtectedRoute><Pay /></ProtectedRoute>} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
               <Route path="/testimonials" element={<Testimonials />} />
@@ -50,6 +48,7 @@ const App: React.FC = () => {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/order-success" element={<OrderSuccess />} />
+              <Route path="/admin/orders" element={<AdminOrders />} />
             </Routes>
             <Footer />
           </div>
@@ -60,3 +59,5 @@ const App: React.FC = () => {
 };
 
 export default App;
+
+

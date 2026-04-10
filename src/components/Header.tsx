@@ -2,12 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
-import CartModal from './CartModal'; // Add this import
+import CartModal from './CartModal';
 import './Header.css';
 
 const Header: React.FC = () => {
   const { user, logout } = useAuth();
-  const { cart, showCartModal, closeCartModal, isModalOpen } = useCart(); // Add closeCartModal and isModalOpen
+  const { cart, showCartModal, closeCartModal, isModalOpen } = useCart();
+
+  const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
     <>
@@ -16,9 +18,30 @@ const Header: React.FC = () => {
           <img src="/logo.jpeg" alt="LMLogo" className="logo-img" />
         </Link>
         <h1>LUMOTIX <span className="blue">BD</span></h1>
-        <div id="cart-icon" onClick={showCartModal} style={{ cursor: 'pointer' }}>
-          🛒 Cart ({cart.length})
+
+        <div id="cart-icon" onClick={showCartModal} style={{ cursor: 'pointer', position: 'relative' }}>
+          🛒 Cart
+          {totalItems > 0 && (
+            <span style={{
+              position: 'absolute',
+              top: '-8px',
+              right: '-12px',
+              backgroundColor: '#ffcc00',
+              color: '#004080',
+              borderRadius: '50%',
+              width: '20px',
+              height: '20px',
+              fontSize: '12px',
+              fontWeight: 'bold',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+              {totalItems}
+            </span>
+          )}
         </div>
+
         <nav>
           <Link to="/">Home</Link>
           <Link to="/products">Products</Link>
@@ -30,7 +53,7 @@ const Header: React.FC = () => {
           <Link to="/contact">Contact</Link>
           {user ? (
             <>
-              <span>Welcome, {user.name}!</span>
+              <span style={{ color: '#ffcc00', marginLeft: '10px' }}>Hi, {user.name}!</span>
               <button onClick={logout} className="logout-btn">Logout</button>
             </>
           ) : (
@@ -41,7 +64,7 @@ const Header: React.FC = () => {
           )}
         </nav>
       </header>
-      <CartModal isOpen={isModalOpen} onClose={closeCartModal} /> {/* Add this to render the modal */}
+      <CartModal isOpen={isModalOpen} onClose={closeCartModal} />
     </>
   );
 };

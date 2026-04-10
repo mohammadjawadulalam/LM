@@ -1,89 +1,133 @@
-// import React from 'react';
-// import { useCart } from '../../../contexts/CartContext'; // Adjusted for source/contexts/
-// import CartItem from './CartItem';
-// import EmptyCart from './EmptyCart';
-
-// const CartItems: React.FC = () => {
-//   const { cart } = useCart();
-
-//   return (
-//     <div id="cart-items">
-//       {cart.length === 0 ? (
-//         <EmptyCart />
-//       ) : (
-//         cart.map((item, index) => (
-//           <CartItem key={index} product={item.product} price={item.price} quantity={item.quantity} index={index} />
-//         ))
-//       )}
-//     </div>
-//   );
-// };
-
-// export default CartItems;
 import React from 'react';
-import { useCart } from '../../../contexts/CartContext'; // Adjust path if needed (e.g., '../../contexts/CartContext')
-
-// Define CartItem interface to match your context (adjust if your cart has different fields)
-interface CartItem {
-  product: string;
-  price: number;
-  quantity: number;
-}
+import { useNavigate } from 'react-router-dom';
+import { useCart } from '../../../contexts/CartContext';
 
 const CartItems: React.FC = () => {
   const { cart, updateQuantity, removeFromCart } = useCart();
+  const navigate = useNavigate();
 
-  // Debug: Log cart data to check if it's loading correctly
-  console.log('CartItems - Cart data:', cart);
+  if (cart.length === 0) {
+    return (
+      <div style={{ textAlign: 'center', padding: '60px 0', color: '#666' }}>
+        <div style={{ fontSize: '48px', marginBottom: '16px' }}>🛒</div>
+        <p style={{ fontSize: '20px', fontWeight: '600', marginBottom: '8px' }}>Your cart is empty</p>
+        <p style={{ color: '#999', marginBottom: '24px' }}>Add some products to get started!</p>
+        <button
+          onClick={() => navigate('/products')}
+          style={{
+            padding: '12px 28px',
+            backgroundColor: '#004080',
+            color: 'white',
+            border: 'none',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            fontWeight: '600',
+            fontSize: '15px',
+          }}
+        >
+          Browse Products
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div style={{ marginBottom: '24px' }}>
-      {cart.length === 0 ? (
-        <p>Your cart is empty. <a href="/products">Shop now</a>!</p>
-      ) : (
-        cart.map((item: any, index: number) => ( // Use 'any' temporarily to avoid type errors; replace with CartItem if fixed
-          <div key={index} style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '16px', backgroundColor: '#fff', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)', marginBottom: '16px' }}>
-            {/* Image placeholder - update src if you have item.image */}
+      {/* Table header */}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: '2fr 1fr 120px 80px 40px',
+        padding: '10px 16px',
+        backgroundColor: '#004080',
+        color: 'white',
+        borderRadius: '8px 8px 0 0',
+        fontWeight: '600',
+        fontSize: '14px',
+        gap: '8px',
+      }}>
+        <span>Product</span>
+        <span style={{ textAlign: 'center' }}>Price</span>
+        <span style={{ textAlign: 'center' }}>Quantity</span>
+        <span style={{ textAlign: 'right' }}>Subtotal</span>
+        <span></span>
+      </div>
+
+      {/* Items */}
+      {cart.map((item, index) => (
+        <div
+          key={index}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '2fr 1fr 120px 80px 40px',
+            alignItems: 'center',
+            padding: '16px',
+            backgroundColor: index % 2 === 0 ? '#fff' : '#f9f9f9',
+            borderBottom: '1px solid #eee',
+            gap: '8px',
+          }}
+        >
+          {/* Product */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <img
-              src="/logo.jpeg" // Replace with item.image if available in context
-              alt={item.product || 'Product'}
-              style={{ width: '96px', height: '96px', objectFit: 'cover', borderRadius: '8px' }}
+              src="/logo.jpeg"
+              alt={item.product}
+              style={{ width: '56px', height: '56px', objectFit: 'cover', borderRadius: '6px', flexShrink: 0 }}
             />
-            
-            <div style={{ flex: 1 }}>
-              <h3 style={{ fontWeight: 'bold', marginBottom: '8px' }}>{item.product || 'Unknown Product'}</h3>
-              <p style={{ fontSize: '14px', color: '#666', marginBottom: '8px' }}>High-quality automotive lighting product.</p>
-              <p style={{ fontWeight: 'bold', color: '#004080', marginBottom: '8px' }}>
-                &#2547; {item.price || 0}
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <button
-                onClick={() => updateQuantity && updateQuantity(index, (item.quantity || 1) - 1)}
-                disabled={(item.quantity || 1) <= 1}
-                style={{ padding: '8px', backgroundColor: '#ddd', border: 'none', borderRadius: '4px', cursor: (item.quantity || 1) > 1 ? 'pointer' : 'not-allowed' }}
-              >
-                -
-              </button>
-              <span style={{ width: '32px', textAlign: 'center' }}>{item.quantity || 1}</span>
-              <button
-                onClick={() => updateQuantity && updateQuantity(index, (item.quantity || 1) + 1)}
-                style={{ padding: '8px', backgroundColor: '#ddd', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
-              >
-                +
-              </button>
-            </div>
-
-            <button
-              onClick={() => removeFromCart && removeFromCart(index)}
-              style={{ padding: '8px', backgroundColor: '#ff0000', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
-            >
-              🗑️
-            </button>
+            <span style={{ fontWeight: '600', color: '#333' }}>{item.product}</span>
           </div>
-        ))
-      )}
+
+          {/* Price */}
+          <span style={{ textAlign: 'center', color: '#555' }}>৳ {item.price.toFixed(0)}</span>
+
+          {/* Quantity */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+            <button
+              onClick={() => updateQuantity(index, item.quantity - 1)}
+              disabled={item.quantity <= 1}
+              style={{
+                width: '30px', height: '30px',
+                backgroundColor: item.quantity > 1 ? '#eee' : '#f5f5f5',
+                border: '1px solid #ddd',
+                borderRadius: '4px',
+                cursor: item.quantity > 1 ? 'pointer' : 'not-allowed',
+                fontWeight: 'bold', fontSize: '16px',
+              }}
+            >−</button>
+            <span style={{ minWidth: '28px', textAlign: 'center', fontWeight: '700' }}>{item.quantity}</span>
+            <button
+              onClick={() => updateQuantity(index, item.quantity + 1)}
+              style={{
+                width: '30px', height: '30px',
+                backgroundColor: '#eee',
+                border: '1px solid #ddd',
+                borderRadius: '4px',
+                cursor: 'pointer',
+                fontWeight: 'bold', fontSize: '16px',
+              }}
+            >+</button>
+          </div>
+
+          {/* Subtotal */}
+          <span style={{ textAlign: 'right', fontWeight: '700', color: '#004080' }}>
+            ৳ {(item.price * item.quantity).toFixed(0)}
+          </span>
+
+          {/* Remove */}
+          <button
+            onClick={() => removeFromCart(index)}
+            title="Remove"
+            style={{
+              background: '#fff0f0',
+              border: '1px solid #fcc',
+              borderRadius: '4px',
+              padding: '6px',
+              cursor: 'pointer',
+              color: '#e53e3e',
+              fontSize: '16px',
+            }}
+          >🗑️</button>
+        </div>
+      ))}
     </div>
   );
 };
