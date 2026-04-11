@@ -53,7 +53,9 @@ const Header: React.FC = () => {
           <Link to="/contact">Contact</Link>
           {user ? (
             <>
-              <span style={{ color: '#ffcc00', marginLeft: '10px' }}>Hi, {user.name}!</span>
+              <Link to="/dashboard" style={{ color: '#ffcc00', marginLeft: '10px', textDecoration: 'none' }}>
+  Hi, {user.name}! 👤
+</Link>
               <button onClick={logout} className="logout-btn">Logout</button>
             </>
           ) : (

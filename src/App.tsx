@@ -19,6 +19,7 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import AdminOrders from './pages/AdminOrders';
 import OrderSuccess from './pages/cart/components/OrderSuccess';
+import CustomerDashboard from './pages/CustomerDashboard';
 import './App.css';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -49,6 +50,7 @@ const App: React.FC = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/order-success" element={<OrderSuccess />} />
               <Route path="/admin/orders" element={<AdminOrders />} />
+              <Route path="/dashboard" element={<CustomerDashboard />} />
             </Routes>
             <Footer />
           </div>
