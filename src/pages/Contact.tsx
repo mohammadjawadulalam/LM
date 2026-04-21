@@ -44,7 +44,7 @@ const Contact: React.FC = () => {
         <textarea name="message" placeholder="Your Message" rows={5} value={formData.message} onChange={handleChange} required />
         <button type="submit">Send Message</button>
       </form>
-      <p>Email: info@lumotixbd.com | Phone: +880-123-456789 | Address: 123 Main Street, Dhaka, Bangladesh | Business Hours: Mon-Fri 9AM-6PM</p>
+      <p>Email: lumotixbd@gmail.com | Phone: +880-123-456789 | Address: 125 Siraj Ud Doula Road, Chawkbazar , Chattogram, Bangladesh | Business Hours: Mon-Fri 9AM-6PM</p>
     </section>
   );
 };

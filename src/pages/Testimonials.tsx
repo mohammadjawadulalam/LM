@@ -7,17 +7,17 @@ const Testimonials: React.FC = () => {
       <h2>What Our Customers Say</h2>
       <div className="testimonials">
         <div className="testimonial">
-          <img src="https://via.placeholder.com/60x60/cccccc/000000?text=A" alt="Customer A" loading="lazy" />
+          <img src="https://i.pinimg.com/736x/49/ef/12/49ef1293531d501154949a9fe1ad4278.jpg" alt="Customer A" loading="lazy" />
           <p>"LUMOTIX BD's headlights transformed my driving experience. Highly recommend!"</p>
           <cite>- Customer A</cite>
         </div>
         <div className="testimonial">
-          <img src="https://via.placeholder.com/60x60/cccccc/000000?text=B" alt="Customer B" loading="lazy" />
+          <img src="https://i.pinimg.com/736x/14/be/91/14be919fa3eb6fac4ec43852c62c7d31.jpg" alt="Customer B" loading="lazy" />
           <p>"Excellent quality and fast delivery. Their team is top-notch."</p>
           <cite>- Customer B</cite>
         </div>
         <div className="testimonial">
-          <img src="https://via.placeholder.com/60x60/cccccc/000000?text=C" alt="Customer C" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1715734040956-82d388b434fb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bmV3JTIwamVlcHxlbnwwfHwwfHx8MA%3D%3D" alt="Customer C" loading="lazy" />
           <p>"Affordable and reliable lighting solutions for my fleet."</p>
           <cite>- Customer C</cite>
         </div>
